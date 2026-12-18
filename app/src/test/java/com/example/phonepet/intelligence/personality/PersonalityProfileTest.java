@@ -5,6 +5,7 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 public class PersonalityProfileTest {
 
@@ -40,7 +41,7 @@ public class PersonalityProfileTest {
                 .getInteractionLine(5);
 
         assertNotEquals(warm, dramatic);
-        assertEquals(true, warm.contains("5"));
-        assertEquals(true, dramatic.contains("5"));
+        assertTrue(warm.contains("5"));
+        assertTrue(dramatic.contains("5"));
     }
 }
