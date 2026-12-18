@@ -17,6 +17,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
 
+import com.example.phonepet.intelligence.emotion.EmotionPresentation;
+import com.example.phonepet.intelligence.emotion.EmotionState;
 import com.example.phonepet.intelligence.personality.PersonalityProfile;
 
 public class PetOverlayService extends Service {
@@ -39,20 +41,17 @@ public class PetOverlayService extends Service {
                     CHANNEL_ID, "桌宠运行状态", NotificationManager.IMPORTANCE_LOW);
             getSystemService(NotificationManager.class).createNotificationChannel(channel);
         }
-
         Notification notification;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             notification = new Notification.Builder(this, CHANNEL_ID)
                     .setContentTitle("手机桌宠正在运行")
                     .setContentText("点击角色可互动")
-                    .setSmallIcon(R.drawable.ic_notification)
-                    .build();
+                    .setSmallIcon(R.drawable.ic_notification).build();
         } else {
             notification = new Notification.Builder(this)
                     .setContentTitle("手机桌宠正在运行")
                     .setContentText("点击角色可互动")
-                    .setSmallIcon(R.drawable.ic_notification)
-                    .build();
+                    .setSmallIcon(R.drawable.ic_notification).build();
         }
         startForeground(1, notification);
     }
@@ -60,7 +59,6 @@ public class PetOverlayService extends Service {
     private void attachPet() {
         windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
         petView = LayoutInflater.from(this).inflate(R.layout.overlay_pet, null);
-
         WindowManager.LayoutParams params = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -109,43 +107,41 @@ public class PetOverlayService extends Service {
                     touchY = event.getRawY();
                     dragging = false;
                     return true;
-
                 case MotionEvent.ACTION_MOVE:
                     float dx = event.getRawX() - touchX;
                     float dy = event.getRawY() - touchY;
-                    if (!dragging && Math.abs(dx) + Math.abs(dy) > touchSlop) {
-                        dragging = true;
-                    }
+                    if (!dragging && Math.abs(dx) + Math.abs(dy) > touchSlop) dragging = true;
                     if (dragging) {
                         params.x = (int) (startX + dx);
                         params.y = (int) (startY + dy);
                         windowManager.updateViewLayout(petView, params);
                     }
                     return true;
-
                 case MotionEvent.ACTION_UP:
                     if (!dragging) {
                         state.addInteraction();
-                        bubble.setText(getInteractionLine());
-                        petImage.setImageResource(R.drawable.pet_happy);
-                        petImage.postDelayed(
-                                () -> petImage.setImageResource(R.drawable.pet_idle), 600);
+                        EmotionState emotion = state.getEmotionState();
+                        PersonalityProfile profile =
+                                PersonalityProfile.fromId(state.getPersonality());
+                        bubble.setText(EmotionPresentation.chooseLine(emotion, profile));
+                        EmotionPresentation.Expression expression =
+                                EmotionPresentation.chooseExpression(emotion);
+                        petImage.setImageResource(expression == EmotionPresentation.Expression.HAPPY
+                                ? R.drawable.pet_happy : R.drawable.pet_idle);
+                        petImage.postDelayed(() -> {
+                            if (petImage.isAttachedToWindow()) {
+                                petImage.setImageResource(R.drawable.pet_idle);
+                            }
+                            state.decayEmotion();
+                        }, 1800);
                     }
                     return true;
-
                 case MotionEvent.ACTION_CANCEL:
                     return true;
-
                 default:
                     return true;
             }
         }
-    }
-
-    private String getInteractionLine() {
-        PersonalityProfile profile =
-                PersonalityProfile.fromId(state.getPersonality());
-        return profile.getInteractionLine(state.getAffection());
     }
 
     @Override
