@@ -8,6 +8,8 @@ import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.phonepet.intelligence.personality.PersonalityProfile;
+
 public class MainActivity extends AppCompatActivity {
     private PetState petState;
     private TextView personalityStatus;
@@ -55,11 +57,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void updatePersonalityStatus() {
         if (personalityStatus == null || petState == null) return;
-        if (PetState.MODE_YAN.equals(petState.getPersonality())) {
-            personalityStatus.setText("当前人格：遥望乐柯 · 病娇模式");
-        } else {
-            personalityStatus.setText("当前人格：温馨萌宠模式");
-        }
+        PersonalityProfile profile =
+                PersonalityProfile.fromId(petState.getPersonality());
+        personalityStatus.setText("当前人格：" + profile.getDisplayName());
     }
 
     @Override
