@@ -1,6 +1,6 @@
 # PhonePet｜手机桌宠
 
-Android 本地优先桌宠项目，长期目标是发展为具备连续人格、长期记忆、情境理解、自然语音交互和授权任务执行能力的个人智能体。当前代码推进至 **0.4.1 本地记忆管理阶段**。完整功能范围以 [ROADMAP.md](ROADMAP.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md) 为准。
+Android 本地优先桌宠项目，长期目标是发展为具备连续人格、长期记忆、情境理解、自然语音交互和授权任务执行能力的个人智能体。当前代码推进至 **0.4.2 本地记忆管理阶段**。完整功能范围以 [ROADMAP.md](ROADMAP.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md) 为准。
 
 ## 项目原则
 - Android 手机优先，本地处理优先；
