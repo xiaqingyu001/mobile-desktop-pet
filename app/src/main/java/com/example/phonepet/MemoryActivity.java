@@ -195,6 +195,7 @@ public class MemoryActivity extends AppCompatActivity {
         form.addView(confirmed);
 
         if (existing != null) {
+            typeSpinner.setEnabled(false);
             typeSpinner.setSelection(typeIndex(existing.getType()));
             contentInput.setText(existing.getContent());
             confirmed.setChecked(existing.isUserConfirmed());
