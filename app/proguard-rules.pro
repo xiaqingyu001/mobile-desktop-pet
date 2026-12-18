@@ -1,0 +1,1 @@
+# PhonePet ProGuard rules
