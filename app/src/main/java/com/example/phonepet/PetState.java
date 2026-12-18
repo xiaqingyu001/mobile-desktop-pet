@@ -78,6 +78,6 @@ public class PetState {
                 .putInt(KEY_AFFECTION, getAffection() + 1)
                 .putInt(KEY_INTERACTIONS, getInteractions() + 1)
                 .apply();
-        applyEmotionEvent(new EmotionEvent(EmotionEvent.Type.PET_INTERACTION, 30));
+        applyEmotionEvent(new EmotionEvent(EmotionEvent.Type.PET_INTERACTION, 50));
     }
 }
