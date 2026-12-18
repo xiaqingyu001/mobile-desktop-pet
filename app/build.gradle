@@ -10,8 +10,8 @@ android {
         applicationId "com.example.phonepet"
         minSdk 26
         targetSdk 34
-        versionCode 4
-        versionName "0.2.0"
+        versionCode 5
+        versionName "0.3.0"
     }
 
     buildTypes {
@@ -25,6 +25,13 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+configurations.configureEach {
+    // Kotlin 1.8+ contains the JDK 7/8 extension classes in kotlin-stdlib.
+    // Exclude legacy split artifacts pulled by older transitive dependencies.
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
 }
 
 dependencies {
