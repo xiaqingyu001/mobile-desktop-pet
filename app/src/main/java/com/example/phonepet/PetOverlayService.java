@@ -124,7 +124,7 @@ public class PetOverlayService extends Service {
                 case MotionEvent.ACTION_UP:
                     if (!dragging) {
                         state.addInteraction();
-                        bubble.setText("贴贴！好感度 " + state.getAffection());
+                        bubble.setText(getInteractionLine());
                         petImage.setImageResource(R.drawable.pet_happy);
                         petImage.postDelayed(
                                 () -> petImage.setImageResource(R.drawable.pet_idle), 600);
@@ -138,6 +138,13 @@ public class PetOverlayService extends Service {
                     return true;
             }
         }
+    }
+
+    private String getInteractionLine() {
+        if (PetState.MODE_YAN.equals(state.getPersonality())) {
+            return "主人终于来找我啦……这次多陪我一会儿嘛。好感度 " + state.getAffection();
+        }
+        return "欢迎回来！今天也要照顾好自己哦。好感度 " + state.getAffection();
     }
 
     @Override
