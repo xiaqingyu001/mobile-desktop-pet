@@ -9,15 +9,30 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
+    private PetState petState;
+    private TextView personalityStatus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        petState = new PetState(this);
         Button startPet = findViewById(R.id.start_pet);
         Button stopPet = findViewById(R.id.stop_pet);
+        Button warmMode = findViewById(R.id.mode_warm);
+        Button yandereMode = findViewById(R.id.mode_yandere);
         TextView status = findViewById(R.id.permission_status);
+        personalityStatus = findViewById(R.id.personality_status);
+
+        warmMode.setOnClickListener(v -> {
+            petState.setPersonality(PetState.MODE_WARM);
+            updatePersonalityStatus();
+        });
+        yandereMode.setOnClickListener(v -> {
+            petState.setPersonality(PetState.MODE_YAN);
+            updatePersonalityStatus();
+        });
 
         startPet.setOnClickListener(v -> {
             if (Settings.canDrawOverlays(this)) {
@@ -35,6 +50,16 @@ public class MainActivity extends AppCompatActivity {
             stopService(new Intent(this, PetOverlayService.class));
             status.setText("桌宠已隐藏。");
         });
+        updatePersonalityStatus();
+    }
+
+    private void updatePersonalityStatus() {
+        if (personalityStatus == null || petState == null) return;
+        if (PetState.MODE_YAN.equals(petState.getPersonality())) {
+            personalityStatus.setText("当前人格：遥望乐柯 · 病娇模式");
+        } else {
+            personalityStatus.setText("当前人格：温馨萌宠模式");
+        }
     }
 
     @Override
@@ -47,5 +72,6 @@ public class MainActivity extends AppCompatActivity {
         } else {
             status.setText("尚未授权悬浮窗权限。");
         }
+        updatePersonalityStatus();
     }
 }
