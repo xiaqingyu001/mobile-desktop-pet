@@ -62,9 +62,11 @@ public final class MemoryStore extends SQLiteOpenHelper {
         if (query.isEmpty()) return recent(limit);
         int safeLimit = Math.max(1, Math.min(200, limit));
         List<MemoryEntry> result = new ArrayList<>();
+        String escapedQuery = query.replace("\\", "\\\\")
+                .replace("%", "\\%").replace("_", "\\_");
         try (Cursor cursor = getReadableDatabase().query(TABLE, null,
-                "content LIKE ?", new String[]{"%" + query + "%"}, null, null,
-                "created_at DESC", String.valueOf(safeLimit))) {
+                "content LIKE ? ESCAPE '\\'", new String[]{"%" + escapedQuery + "%"},
+                null, null, "created_at DESC", String.valueOf(safeLimit))) {
             while (cursor.moveToNext()) result.add(readEntry(cursor));
         }
         return result;
@@ -78,6 +80,14 @@ public final class MemoryStore extends SQLiteOpenHelper {
         ContentValues values = new ContentValues();
         values.put("content", clean);
         values.put("user_confirmed", userConfirmed ? 1 : 0);
+        return getWritableDatabase().update(TABLE, values, "_id=?",
+                new String[]{String.valueOf(id)});
+    }
+
+    public int updateType(long id, MemoryEntry.Type type) {
+        if (type == null) throw new IllegalArgumentException("type is required");
+        ContentValues values = new ContentValues();
+        values.put("type", type.name());
         return getWritableDatabase().update(TABLE, values, "_id=?",
                 new String[]{String.valueOf(id)});
     }
