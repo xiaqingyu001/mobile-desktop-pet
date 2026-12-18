@@ -17,6 +17,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
 
+import com.example.phonepet.intelligence.personality.PersonalityProfile;
+
 public class PetOverlayService extends Service {
     private static final String CHANNEL_ID = "phone_pet_channel";
     private WindowManager windowManager;
@@ -141,10 +143,9 @@ public class PetOverlayService extends Service {
     }
 
     private String getInteractionLine() {
-        if (PetState.MODE_YAN.equals(state.getPersonality())) {
-            return "主人终于来找我啦……这次多陪我一会儿嘛。好感度 " + state.getAffection();
-        }
-        return "欢迎回来！今天也要照顾好自己哦。好感度 " + state.getAffection();
+        PersonalityProfile profile =
+                PersonalityProfile.fromId(state.getPersonality());
+        return profile.getInteractionLine(state.getAffection());
     }
 
     @Override
