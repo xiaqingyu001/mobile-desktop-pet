@@ -24,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
         Button stopPet = findViewById(R.id.stop_pet);
         Button warmMode = findViewById(R.id.mode_warm);
         Button yandereMode = findViewById(R.id.mode_yandere);
+        Button memoryManager = findViewById(R.id.memory_manager);
         TextView status = findViewById(R.id.permission_status);
         personalityStatus = findViewById(R.id.personality_status);
 
@@ -35,6 +36,8 @@ public class MainActivity extends AppCompatActivity {
             petState.setPersonality(PetState.MODE_YAN);
             updatePersonalityStatus();
         });
+        memoryManager.setOnClickListener(v ->
+                startActivity(new Intent(this, MemoryActivity.class)));
 
         startPet.setOnClickListener(v -> {
             if (Settings.canDrawOverlays(this)) {
