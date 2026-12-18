@@ -69,6 +69,19 @@ public class MemoryActivity extends AppCompatActivity {
         root.addView(addButton);
         addButton.setOnClickListener(v -> showMemoryDialog(null));
 
+        Button clearButton = new Button(this);
+        clearButton.setText("清空全部记忆");
+        root.addView(clearButton);
+        clearButton.setOnClickListener(v -> new AlertDialog.Builder(this)
+                .setTitle("清空全部记忆？")
+                .setMessage("这会删除本机保存的所有记忆，且无法在应用内恢复。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("确认清空", (dialog, which) -> {
+                    memoryStore.clearAll();
+                    refreshList("");
+                    Toast.makeText(this, "本地记忆已清空", Toast.LENGTH_SHORT).show();
+                }).show());
+
         ScrollView scroll = new ScrollView(this);
         listContainer = new LinearLayout(this);
         listContainer.setOrientation(LinearLayout.VERTICAL);
