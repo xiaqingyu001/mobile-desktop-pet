@@ -29,7 +29,7 @@ public class ConversationContextTest {
     }
 
     @Test public void trimsOldestTurnsToRespectCharacterLimit() {
-        ConversationContext context = new ConversationContext(10, 7);
+        ConversationContext context = new ConversationContext(10, 6);
         context.add(ConversationMessage.Role.USER, "1234", 1L);
         context.add(ConversationMessage.Role.ASSISTANT, "567", 2L);
 
