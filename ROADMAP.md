@@ -135,4 +135,4 @@
 - `ConversationContext`：纯 Java 内存上下文，限制消息数量和总字符数，超限时从最旧消息开始裁剪。
 - 新话题会清空当前活动上下文并生成新的话题 ID，避免把不同话题直接混在同一段上下文中。
 - 返回的消息列表为只读快照；支持清空当前上下文。
-- `ConversationSession`：确定性的会话状态机，区分 IDLE、LISTENING、THINKING、RESPONDING、PAUSED；支持打断返回聆听、暂停、恢复和停止。\n- 当前尚未实现自动话题识别、自然语言意图理解、模型推理、上下文持久化或真实麦克风/音频打断。这一阶段只建立可测试的数据与状态基础。
+- `ConversationSession`：确定性的会话状态机，区分 IDLE、LISTENING、THINKING、RESPONDING、PAUSED；支持打断返回聆听、暂停、恢复和停止。\n- `ConversationCommandParser`：仅识别完整、明确的中英文停止、暂停、继续和新话题指令；普通句子不会因为包含相关词语而触发命令。\n- 当前尚未实现自动话题识别、自然语言意图理解、模型推理、上下文持久化或真实麦克风/音频打断。这一阶段只建立可测试的数据与状态基础。
