@@ -138,7 +138,7 @@
 - `ConversationSession`：确定性的会话状态机，区分 IDLE、LISTENING、THINKING、RESPONDING、PAUSED；支持打断返回聆听、暂停、恢复和停止。\n- `ConversationCommandParser`：仅识别完整、明确的中英文停止、暂停、继续和新话题指令；普通句子不会因为包含相关词语而触发命令。\n- 当前尚未实现自动话题识别、自然语言意图理解、模型推理、上下文持久化或真实麦克风/音频打断。这一阶段只建立可测试的数据与状态基础。
 
 
-## 0.5.3 已实现范围
+## 0.5.4 已实现范围\n- 修正新话题切换的轮次边界：若旧话题仍处于 THINKING / RESPONDING，会先中断该轮次，再清空活动上下文并创建新话题。\n- 防止旧话题的迟到助手回复进入新话题；新增回归测试验证切换后拒绝旧轮次响应。\n- 版本号更新为 0.5.4（versionCode 14）。\n\n## 0.5.3 已实现范围
 - 新增 `ConversationCoordinator`，将 `ConversationCommandParser`、`ConversationSession` 和 `ConversationContext` 组合为统一对话流程。
 - 用户在聆听状态输入普通文本后，消息进入当前话题上下文，会话转入 THINKING。
 - 助手回应只允许在 THINKING 状态写入，并将会话推进到 RESPONDING。
