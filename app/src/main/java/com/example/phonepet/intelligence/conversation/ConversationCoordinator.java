@@ -116,6 +116,13 @@ public final class ConversationCoordinator {
                 applied = session.startListening(timestamp);
                 break;
             case NEW_TOPIC:
+                // Invalidate an in-flight assistant turn before changing the
+                // active topic, so a late response cannot leak into the new topic.
+                ConversationSession.State current = session.getState();
+                if (current == ConversationSession.State.THINKING
+                        || current == ConversationSession.State.RESPONDING) {
+                    session.interrupt(timestamp);
+                }
                 context.startNewTopic();
                 applied = true;
                 break;
