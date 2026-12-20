@@ -88,6 +88,23 @@ public class ConversationCoordinatorTest {
         assertEquals(ConversationSession.State.THINKING, result.getState());
     }
 
+    @Test public void newTopicInterruptsPendingAssistantTurnAndRejectsLateResponse() {
+        ConversationCoordinator coordinator = createCoordinator();
+        coordinator.resume(1L);
+        coordinator.acceptUserInput("旧话题问题", 2L);
+        String oldTopic = coordinator.getContext().getTopicId();
+
+        ConversationCoordinator.CommandResult result =
+                coordinator.acceptUserInput("换个话题", 3L);
+
+        assertTrue(result.isApplied());
+        assertNotEquals(oldTopic, result.getTopicId());
+        assertEquals(ConversationSession.State.LISTENING, result.getState());
+        assertEquals(0, coordinator.getContext().size());
+        assertFalse(coordinator.submitAssistantResponse("旧话题的迟到回答", 4L));
+        assertEquals(0, coordinator.getContext().size());
+    }
+
     @Test public void rejectsOrdinaryTextWhenSessionIsIdleOrPaused() {
         ConversationCoordinator coordinator = createCoordinator();
         assertFalse(coordinator.acceptUserInput("不要记录", 1L).isApplied());
